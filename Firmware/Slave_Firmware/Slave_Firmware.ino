@@ -85,28 +85,33 @@ void loop() {
 
     switch (command) {
 
-      case 0x01:
+    case 0x01:
         digitalWrite(LED_PIN, HIGH);
         responseData = 1;
         break;
 
-      case 0x02:
+    case 0x02:
         digitalWrite(LED_PIN, LOW);
         responseData = 0;
         break;
 
-      case 0x03:
+    case 0x03:
         responseData = digitalRead(LED_PIN);
         break;
 
-      case 0x04:
+    case 0x04:
         responseData = 0x55;
         break;
 
-      default:
-        // Unsupported command
-        continue;
-    }
+    default:
+        Serial.println("Invalid command received");
+        break;
+}
+
+if (command >= 0x01 && command <= 0x04) {
+    sendResponse(command, responseData);
+    Serial.println("Response transmitted");
+}
 
     sendResponse(command, responseData);
 
